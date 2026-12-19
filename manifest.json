@@ -1,0 +1,9 @@
+{
+  "name": "Campfire Quest",
+  "short_name": "Campfire Quest",
+  "start_url": "./campfire-quest.html",
+  "display": "standalone",
+  "background_color": "#0c0f0e",
+  "theme_color": "#d98829",
+  "icons": []
+}
