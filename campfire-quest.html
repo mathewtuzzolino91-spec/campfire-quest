@@ -579,11 +579,11 @@
         }
         return;
       }
-      enterHouseInterior(key);
+      if (!chest.opened && Math.hypot(player.x - chest.x, player.y - chest.y) < 72) { chest.opened = true; chest.openAnim = 1; coins += 35; score += 150; player.hp = Math.min(player.maxHp, player.hp + 40); player.dmg += 6; beep(660, 0.25, "triangle", 0.1, 220); return; }
+    enterHouseInterior(key);
       return;
     }
-    if (!chest.opened && Math.hypot(player.x - chest.x, player.y - chest.y) < 72) { chest.opened = true; coins += 35; score += 150; player.hp = Math.min(player.maxHp, player.hp + 40); player.dmg += 6; beep(660, 0.25, "triangle", 0.1, 220); return; }
-  }
+      }
 
   function damagePlayer(amt) {
     if (player.invuln > 0) return;
@@ -766,7 +766,7 @@
     ctx.fillStyle = "#ff6b2b"; ctx.beginPath(); ctx.arc(x, y - 6, 13 + flick * 0.4, 0, Math.PI * 2); ctx.fill();
     ctx.fillStyle = "#ffb347"; ctx.beginPath(); ctx.arc(x, y - 10, 9 + flick * 0.3, 0, Math.PI * 2); ctx.fill();
   }
-  function drawChest() { ctx.save(); ctx.translate(chest.x, chest.y); ctx.fillStyle = "#6f4220"; ctx.fillRect(-20, -8, 40, 22); ctx.strokeStyle = "#d4a34a"; ctx.lineWidth = 3; ctx.strokeRect(-20, -8, 40, 22); ctx.fillStyle = "#8b5428"; ctx.fillRect(-21, -18 - chest.openAnim * 12, 42, 12); ctx.fillStyle = "#ffd166"; ctx.fillRect(-4, -4, 8, 8); ctx.restore(); }
+  function drawChest() { if (chest.opened) chest.openAnim = Math.min(1, (chest.openAnim || 0) + 0.15); ctx.save(); ctx.translate(chest.x, chest.y); ctx.fillStyle = "#6f4220"; ctx.fillRect(-20, -8, 40, 22); ctx.strokeStyle = "#d4a34a"; ctx.lineWidth = 3; ctx.strokeRect(-20, -8, 40, 22); ctx.fillStyle = "#8b5428"; ctx.fillRect(-21, -18 - chest.openAnim * 12, 42, 12); ctx.fillStyle = "#ffd166"; ctx.fillRect(-4, -4, 8, 8); ctx.restore(); }
 
   function drawPlayer() {
     ctx.save(); ctx.translate(player.x, player.y);
