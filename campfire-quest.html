@@ -61,6 +61,13 @@
   #t-attack { width: 84px; height: 84px; font-size: 16px; background: rgba(180,75,35,0.68); border-color: rgba(255,209,125,0.8); }
   @media (pointer: coarse) { #touch { display: flex; } }
 </style>
+
+<style id="fix-action-labels">
+  .actions, .actions * { color: #ffe3a3 !important; -webkit-text-fill-color: #ffe3a3 !important; text-indent: 0 !important; }
+  .tbtn.abtn { font-size: 13px !important; line-height: 1.1 !important; opacity: 1 !important; visibility: visible !important; }
+  #t-attack { font-size: 14px !important; }
+</style>
+
 </head>
 <body>
 <canvas id="game"></canvas>
